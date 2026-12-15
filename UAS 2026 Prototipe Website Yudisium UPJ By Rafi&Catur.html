@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Website Yudisium UPJ (Prototipe)</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f3f5fa;--card:#fff;--ink:#14213d;--mut:#5b6784;--line:#dde2ee;--pri:#1d3a8a;--pri2:#e8eefc;--g:#0f7a3d;--gbg:#dcf5e5;--r:#b3261e;--rbg:#fde4e2;--a:#8a5a00;--abg:#fff0cc;--b:#1b5fb8;--bbg:#dcebff;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1424;--card:#18203a;--ink:#e8ecf8;--mut:#9aa5c4;--line:#2b3556;--pri:#8fb0ff;--pri2:#202c52;--g:#6fdc9a;--gbg:#123a25;--r:#ff9b93;--rbg:#4a1d1a;--a:#ffd37a;--abg:#47360b;--b:#8fc0ff;--bbg:#162f55}}
+:root[data-theme="dark"]{--bg:#0e1424;--card:#18203a;--ink:#e8ecf8;--mut:#9aa5c4;--line:#2b3556;--pri:#8fb0ff;--pri2:#202c52;--g:#6fdc9a;--gbg:#123a25;--r:#ff9b93;--rbg:#4a1d1a;--a:#ffd37a;--abg:#47360b;--b:#8fc0ff;--bbg:#162f55}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 "Plus Jakarta Sans",system-ui,-apple-system,"Segoe UI",sans-serif}
+header{background:var(--pri);color:#fff;padding:12px 18px;display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) header{background:#22305c;color:#e8ecf8}}
+header b{font-size:17px;font-weight:800}header small{opacity:.8;display:block;font-size:12px}.sp{flex:1}
+nav{display:flex;gap:4px;padding:8px 14px;background:var(--card);border-bottom:1px solid var(--line);overflow-x:auto}
+nav button{background:none;border:0;padding:9px 14px;border-radius:8px;color:var(--mut);font:inherit;font-weight:700;cursor:pointer;white-space:nowrap}
+nav button.on{background:var(--pri2);color:var(--pri)}
+main{max-width:980px;margin:0 auto;padding:18px 14px 60px}
+h2{font-size:22px;margin:4px 0 14px;font-weight:800}h3{font-size:16px;margin:0 0 10px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:16px;margin-bottom:14px}
+.row{display:flex;gap:10px;align-items:center;flex-wrap:wrap}.row.sb{justify-content:space-between}
+.b{display:inline-flex;align-items:center;gap:5px;padding:3px 10px;border-radius:99px;font-size:13px;font-weight:700;white-space:nowrap}
+.b.g{background:var(--gbg);color:var(--g)}.b.r{background:var(--rbg);color:var(--r)}.b.a{background:var(--abg);color:var(--a)}.b.b{background:var(--bbg);color:var(--b)}
+.chk{display:flex;gap:12px;align-items:flex-start;padding:11px 12px;border-radius:10px;margin-bottom:8px;border:1px solid transparent}
+.chk.g{background:var(--gbg);border-color:var(--g)}.chk.r{background:var(--rbg);border-color:var(--r)}
+.chk .ic{font-size:18px;font-weight:800;width:24px}.chk.g .ic{color:var(--g)}.chk.r .ic{color:var(--r)}.chk p{margin:0;color:var(--mut);font-size:13px}
+button.btn,label.btn{background:var(--pri);color:#fff;border:0;border-radius:9px;padding:9px 16px;font:inherit;font-weight:700;cursor:pointer;display:inline-block}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) button.btn,:root:not([data-theme="light"]) label.btn{color:#0e1424}}
+.btn.s{padding:5px 11px;font-size:13px}.btn.o{background:none;color:var(--pri);border:1.5px solid var(--pri)}.btn.d{background:var(--r);color:#fff}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--b);outline-offset:2px}
+input,select,textarea{width:100%;padding:9px 11px;border:1px solid var(--line);border-radius:8px;background:var(--bg);color:var(--ink);font:inherit}
+label.f{display:block;font-weight:700;font-size:13px;margin:10px 0 4px}
+.tw{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:14px}th,td{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}th{color:var(--mut);font-weight:700;font-size:13px}
+.mut{color:var(--mut)}.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px}
+.kv{background:var(--bg);border-radius:8px;padding:8px 12px}.kv small{color:var(--mut);display:block}
+.ov{position:fixed;inset:0;background:rgba(5,10,25,.55);display:flex;align-items:center;justify-content:center;padding:14px;z-index:20}
+.md{background:var(--card);border-radius:14px;padding:20px;max-width:560px;width:100%;max-height:90vh;overflow:auto}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(20px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;z-index:30;font-weight:700;max-width:92vw}
+.login{max-width:430px;margin:8vh auto;padding:0 14px}.hint{background:var(--abg);color:var(--a);padding:8px 12px;border-radius:8px;font-size:13px;margin-top:12px}
+.bell{background:rgba(255,255,255,.18);border:0;color:inherit;border-radius:8px;padding:6px 11px;cursor:pointer;font:inherit}
+.pg{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+/* Perbaikan keterbacaan di mode gelap */
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]) button.btn.o{color:#fff}:root:not([data-theme="light"]) input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(1)}:root:not([data-theme="light"]) .clip{filter:brightness(0) invert(1)}}
+:root[data-theme="dark"] button.btn.o{color:#fff}:root[data-theme="dark"] input[type="date"]::-webkit-calendar-picker-indicator{filter:invert(1)}:root[data-theme="dark"] .clip{filter:brightness(0) invert(1)}
+</style></head><body><div id="app"></div><div id="ov"></div><div id="tt"></div>
+<script>
+const esc=s=>String(s??'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+const today=()=>new Date().toISOString().slice(0,10);
+const fmt=d=>new Date(d+'T00:00').toLocaleDateString('id-ID',{day:'numeric',month:'long',year:'numeric'});
+const D={periode:{nama:'Yudisium Periode Genap 2026/2027',buka:'2026-11-01',tutup:'2027-12-31'},
+syarat:[
+{id:1,nama:'SKS Lulus',jenis:'akademik',kunci:'sks',batas:'144',aktif:true},
+{id:2,nama:'IPK Minimal',jenis:'akademik',kunci:'ipk',batas:'2.75',aktif:true},
+{id:3,nama:'Bebas Pustaka',jenis:'administratif',aktif:true},
+{id:4,nama:'Bebas Laboratorium',jenis:'administratif',aktif:true},
+{id:5,nama:'Bebas SPP',jenis:'administratif',aktif:true},
+{id:6,nama:'Transkrip Nilai',jenis:'berkas',format:'pdf',ukuran:2,aktif:true},
+{id:7,nama:'Pas Foto 3x4 (latar merah)',jenis:'berkas',format:'jpg,png',ukuran:1,aktif:true},
+{id:8,nama:'Bukti Lulus Sidang Tugas Akhir',jenis:'berkas',format:'pdf',ukuran:2,aktif:true}],
+mhs:[
+{nim:'2025081001',nama:'Aulia Safitri',prodi:'Sistem Informasi',ipk:3.72,sks:148,adm:{3:[1],4:[1],5:[1]}},
+{nim:'2025081012',nama:'Bagas Pratama',prodi:'Sistem Informasi',ipk:3.45,sks:146,adm:{3:[1],4:[1],5:[1]}},
+{nim:'2025081027',nama:'Citra Maharani',prodi:'Sistem Informasi',ipk:3.10,sks:144,adm:{3:[1],4:[1],5:[0,'Masih ada tunggakan SPP semester 7']}},
+{nim:'2025081031',nama:'Dimas Aditya Wibowo',prodi:'Sistem Informasi',ipk:2.60,sks:138,adm:{3:[0,'Ada 2 buku belum dikembalikan'],4:[1],5:[1]}},
+{nim:'2025081046',nama:'Eka Putri Lestari',prodi:'Sistem Informasi',ipk:3.58,sks:150,adm:{3:[1],4:[1],5:[1]}},
+{nim:'2025081058',nama:'Fajar Nugroho',prodi:'Sistem Informasi',ipk:3.81,sks:152,adm:{3:[1],4:[1],5:[1]}}].map(m=>{for(const k in m.adm)m.adm[k]={ok:!!m.adm[k][0],ket:m.adm[k][1]||''};return m}),
+peng:[
+{id:1,nim:'2025081012',judul:'Sistem Informasi Inventaris Berbasis Web untuk UMKM',kontak:'0812-3456-7801',status:'Menunggu Verifikasi',tgl:'2026-11-20',berkas:{6:{nama:'transkrip_bagas.pdf',valid:null,cat:''},7:{nama:'foto_bagas.jpg',valid:null,cat:''},8:{nama:'bukti_sidang_bagas.pdf',valid:null,cat:''}},hasil:null},
+{id:2,nim:'2025081046',judul:'Analisis Kepuasan Pengguna Aplikasi Dompet Digital',kontak:'0813-5566-2210',status:'Ditolak/Revisi',tgl:'2026-11-12',berkas:{6:{nama:'transkrip_eka.pdf',valid:true,cat:''},7:{nama:'foto_eka.jpg',valid:false,cat:'Foto buram dan latar belakang bukan merah. Mohon unggah ulang.'},8:{nama:'bukti_sidang_eka.pdf',valid:true,cat:''}},hasil:{keputusan:'Ditolak/Revisi',cat:'Pas foto perlu diperbaiki.',tgl:'2026-11-18'}},
+{id:3,nim:'2025081058',judul:'Rancang Bangun Dashboard Analitik Penjualan Ritel',kontak:'0857-9012-4455',status:'Disetujui',tgl:'2026-11-05',berkas:{6:{nama:'transkrip_fajar.pdf',valid:true,cat:''},7:{nama:'foto_fajar.png',valid:true,cat:''},8:{nama:'bukti_sidang_fajar.pdf',valid:true,cat:''}},hasil:{keputusan:'Disetujui',cat:'Semua berkas valid.',tgl:'2026-11-09'}}],
+umum:[
+{id:1,judul:'Jadwal Pendaftaran Yudisium Genap 2026/2027',kategori:'Jadwal',isi:'Pendaftaran yudisium dibuka mulai 1 November 2026. Pastikan seluruh persyaratan berwarna hijau sebelum mendaftar dan unggah berkas sesuai format.',lampiran:'jadwal_yudisium.pdf',tgl:'2026-11-01'},
+{id:2,judul:'Panduan Unggah Berkas Persyaratan',kategori:'Informasi',isi:'Transkrip dan bukti sidang berformat PDF maksimal 2 MB. Pas foto berformat JPG atau PNG maksimal 1 MB dengan latar merah.',lampiran:'',tgl:'2026-11-03'},
+{id:3,judul:'Mahasiswa Layak Yudisium Gelombang 1',kategori:'Hasil',isi:'Selamat kepada Fajar Nugroho (2025081058) yang pengajuannya telah disetujui. Pantau pengumuman berikutnya untuk gelombang selanjutnya.',lampiran:'daftar_layak_gel1.pdf',tgl:'2026-11-10'}],
+notif:[{to:'2025081058',pesan:'Pengajuan yudisium Anda Disetujui.',tgl:'2026-11-09',baca:false},{to:'2025081046',pesan:'Pengajuan Ditolak/Revisi. Lihat catatan admin.',tgl:'2026-11-18',baca:false},{to:'admin',pesan:'Pengajuan baru dari Bagas Pratama (2025081012).',tgl:'2026-11-20',baca:false}]};
+let S={u:null,role:null,view:'',sel:null};
+const open=()=>today()>=D.periode.buka&&today()<=D.periode.tutup;
+const aSy=()=>D.syarat.filter(s=>s.aktif);
+const mh=n=>D.mhs.find(m=>m.nim===n);
+const pg=n=>D.peng.find(p=>p.nim===n);
+const cek=m=>aSy().filter(s=>s.jenis!=='berkas').map(s=>{
+ if(s.kunci==='sks'){const ok=m.sks>=+s.batas;return{s,ok,ket:ok?m.sks+' SKS lulus':'SKS lulus '+m.sks+' dari minimal '+s.batas}}
+ if(s.kunci==='ipk'){const ok=m.ipk>=+s.batas;return{s,ok,ket:ok?'IPK '+m.ipk.toFixed(2):'IPK '+m.ipk.toFixed(2)+' dari minimal '+s.batas}}
+ const a=m.adm[s.id]||{ok:false,ket:'Belum diperbarui admin'};return{s,ok:a.ok,ket:a.ok?'Sudah terpenuhi':(a.ket||'Belum terpenuhi')}});
+const SC={'Menunggu Berkas':'a','Menunggu Verifikasi':'b','Disetujui':'g','Ditolak/Revisi':'r'};
+const sb=s=>`<span class="b ${SC[s]}">${s}</span>`;
+const okb=ok=>ok?'<span class="b g">✔ Terpenuhi</span>':'<span class="b r">✖ Belum terpenuhi</span>';
+function toast(t){const e=document.getElementById('tt');e.innerHTML=`<div class="toast" role="status">${esc(t)}</div>`;setTimeout(()=>e.innerHTML='',2800)}
+function modal(h){document.getElementById('ov').innerHTML=h?`<div class="ov" onclick="if(event.target===this)modal('')"><div class="md" role="dialog">${h}</div></div>`:''}
+function go(v){S.view=v;S.sel=null;R()}
+function notify(to,pesan){D.notif.unshift({to,pesan,tgl:today(),baca:false})}
+function login(){const r=document.querySelector('input[name=rl]:checked').value;
+ const nim=document.getElementById('lu').value;S.role=r;S.u=r==='admin'?{nama:'Admin Yudisium',id:'admin'}:mh(nim);S.view=r==='admin'?'verif':'peng';R()}
+function logout(){S={u:null,role:null,view:'',sel:null};R()}
+function R(){const a=document.getElementById('app');
+ if(!S.u){a.innerHTML=`<div class="login"><div class="card"><h2>🎓 Website Yudisium UPJ</h2><p class="mut">Cek kelayakan, daftar yudisium, dan unggah berkas persyaratan.</p>
+ <div class="row" role="radiogroup" aria-label="Masuk sebagai"><label><input type="radio" name="rl" value="mhs" checked onchange="document.getElementById('lw').style.display=''" style="width:auto"> Mahasiswa</label>
+ <label><input type="radio" name="rl" value="admin" onchange="document.getElementById('lw').style.display='none'" style="width:auto"> Admin Yudisium</label></div>
+ <div id="lw"><label class="f" for="lu">Akun mahasiswa (NIM)</label><select id="lu">${D.mhs.map(m=>`<option value="${m.nim}">${m.nim} - ${esc(m.nama)}</option>`).join('')}</select></div>
+ <label class="f" for="lp">Kata sandi</label><input id="lp" type="password" value="demo1234" aria-describedby="lh">
+ <p style="margin-top:16px"><button class="btn" onclick="login()">Masuk</button></p>
+ <div class="hint" id="lh">Data fiktif untuk prototipe. Tiap NIM menampilkan kondisi berbeda: layak, belum layak, menunggu verifikasi, revisi, dan disetujui.</div></div></div>`;return}
+ const adm=S.role==='admin',me=adm?'admin':S.u.nim,unread=D.notif.filter(n=>n.to===me&&!n.baca).length;
+ const tabs=adm?[['verif','Verifikasi Pengajuan'],['syarat','Kelola Syarat'],['dmhs','Data Mahasiswa'],['kumum','Kelola Pengumuman']]:[['peng','Pengajuan Yudisium'],['umum','Pengumuman']];
+ a.innerHTML=`<header><div><b>🎓 Yudisium UPJ</b><small>${esc(D.periode.nama)}</small></div><span class="sp"></span>
+ <span>${esc(S.u.nama)}${adm?'':' ('+S.u.nim+')'}</span><button class="bell" onclick="bell()" aria-label="Notifikasi">🔔 ${unread}</button><button class="bell" onclick="logout()">Keluar</button></header>
+ <nav>${tabs.map(t=>`<button class="${S.view===t[0]?'on':''}" onclick="go('${t[0]}')">${t[1]}</button>`).join('')}</nav><main>${V[S.view]()}</main>`}
+function bell(){const me=S.role==='admin'?'admin':S.u.nim,l=D.notif.filter(n=>n.to===me);
+ modal(`<h3>Notifikasi</h3>${l.length?l.map(n=>`<div class="card" style="padding:10px"><b>${n.baca?'':'● '}</b>${esc(n.pesan)}<br><small class="mut">${fmt(n.tgl)}</small></div>`).join(''):'<p class="mut">Belum ada notifikasi.</p>'}<button class="btn o" onclick="modal('')">Tutup</button>`);
+ l.forEach(n=>n.baca=true);R()}
+const V={};
+V.peng=()=>{const m=S.u,c=cek(m),all=c.every(x=>x.ok),p=pg(m.nim),op=open();
+ let h=`<h2>Pengajuan Yudisium</h2><div class="card row sb"><div><b>${esc(D.periode.nama)}</b><br><span class="mut">Pendaftaran ${fmt(D.periode.buka)} s.d. ${fmt(D.periode.tutup)}</span></div>${op?'<span class="b g">✔ Periode dibuka</span>':'<span class="b r">✖ Periode ditutup</span>'}</div>
+ <div class="card"><div class="row sb"><h3>Status Kelayakan</h3>${all&&op?'<span class="b g">✔ Layak</span>':'<span class="b r">✖ Belum Layak</span>'}</div>
+ ${c.map(x=>`<div class="chk ${x.ok?'g':'r'}"><span class="ic">${x.ok?'✔':'✖'}</span><div><b>${esc(x.s.nama)}</b> ${okb(x.ok)}<p>${esc(x.ket)}</p></div></div>`).join('')}`;
+ if(!p){h+=`<button class="btn" ${all&&op?'':'disabled'} onclick="formDaftar()">Daftar Yudisium</button>${all&&op?'':`<p class="mut" style="margin-bottom:0">${!all?'Pendaftaran terkunci: lengkapi syarat yang berwarna merah.':'Pendaftaran terkunci: periode belum dibuka atau sudah ditutup.'}</p>`}</div>`}
+ else{h+='</div>'+pengCard(p)}return h};
+function pengCard(p){const bs=aSy().filter(s=>s.jenis==='berkas');
+ return `<div class="card"><div class="row sb"><h3>Pengajuan Saya</h3>${sb(p.status)}</div><p class="mut" style="margin-top:0">Diajukan ${fmt(p.tgl)} · ${esc(p.judul)}</p>
+ ${p.status==='Menunggu Berkas'?'<div class="hint">Unggah semua berkas di bawah. Pengajuan otomatis masuk antrean verifikasi setelah berkas lengkap.</div>':''}
+ ${p.status==='Disetujui'?'<div class="hint" style="background:var(--gbg);color:var(--g)">Pengajuan disetujui. Pantau tahap berikutnya di menu Pengumuman.</div>':''}
+ <h3 style="margin-top:16px">Berkas Persyaratan</h3>${bs.map(s=>{const b=p.berkas[s.id],lock=p.status==='Menunggu Verifikasi'||p.status==='Disetujui',need=!b||b.valid===false;
+ return `<div class="chk ${b&&b.valid===false?'r':b&&b.valid?'g':''}" style="${b&&b.valid==null?'background:var(--bg);border-color:var(--line)':!b?'background:var(--bg);border-color:var(--line)':''}"><span class="ic">${!b?'○':b.valid===false?'✖':b.valid?'✔':'⏳'}</span><div style="flex:1"><b>${esc(s.nama)}</b> <span class="mut">(${s.format.toUpperCase().replace(',',' / ')}, maks ${s.ukuran} MB)</span>
+ <p>${!b?'Belum diunggah':esc(b.nama)+' · '+(b.valid===false?'Tidak valid':b.valid?'Valid':'Menunggu verifikasi')}</p>${b&&b.valid===false?`<p style="color:var(--r)"><b>Catatan admin:</b> ${esc(b.cat)}</p>`:''}</div>
+ ${!lock&&need?`<label class="btn s">${b?'Unggah ulang':'Unggah'}<input type="file" hidden onchange="up(${s.id},this)"></label>`:''}</div>`}).join('')}</div>`}
+function formDaftar(){const m=S.u;modal(`<h3>Formulir Pendaftaran Yudisium</h3><div class="grid">${[['NIM',m.nim],['Nama',m.nama],['Program Studi',m.prodi],['IPK',m.ipk.toFixed(2)],['SKS Lulus',m.sks]].map(x=>`<div class="kv"><small>${x[0]}</small>${esc(x[1])}</div>`).join('')}</div>
+ <label class="f" for="fj">Judul Tugas Akhir</label><input id="fj" placeholder="Tulis judul tugas akhir"><label class="f" for="fk">Kontak (No. HP)</label><input id="fk" placeholder="08xx-xxxx-xxxx"><p id="fe" style="color:var(--r);margin:8px 0 0"></p>
+ <p class="row"><button class="btn" onclick="ajukan()">Ajukan</button><button class="btn o" onclick="modal('')">Batal</button></p>`)}
+function ajukan(){const j=fj.value.trim(),k=fk.value.trim();if(!j||!k){fe.textContent='Isian belum lengkap. Isi judul tugas akhir dan kontak.';return}
+ D.peng.push({id:Date.now(),nim:S.u.nim,judul:j,kontak:k,status:'Menunggu Berkas',tgl:today(),berkas:{},hasil:null});modal('');toast('Pendaftaran tersimpan. Silakan unggah berkas.');R()}
+function up(id,inp){const f=inp.files[0];if(!f)return;const s=D.syarat.find(x=>x.id===id),p=pg(S.u.nim),ext=f.name.split('.').pop().toLowerCase();
+ if(!s.format.split(',').includes(ext)){toast('Format tidak sesuai. Gunakan: '+s.format.toUpperCase());return}
+ if(f.size>s.ukuran*1048576){toast('Ukuran melebihi '+s.ukuran+' MB');return}
+ p.berkas[id]={nama:f.name,valid:null,cat:''};const bs=aSy().filter(x=>x.jenis==='berkas');
+ if(bs.every(x=>p.berkas[x.id])&&bs.every(x=>p.berkas[x.id].valid!==false)&&(p.status==='Menunggu Berkas'||p.status==='Ditolak/Revisi')){p.status='Menunggu Verifikasi';p.hasil=null;notify('admin','Pengajuan baru dari '+S.u.nama+' ('+S.u.nim+').');toast('Berkas lengkap. Menunggu verifikasi admin.')}else toast('Berkas tersimpan.');R()}
+V.umum=()=>S.sel?detUmum():`<h2>Pengumuman</h2>${[...D.umum].sort((a,b)=>b.tgl.localeCompare(a.tgl)).map(u=>`<div class="card"><div class="row sb"><b>${esc(u.judul)}</b><span class="b b">${esc(u.kategori)}</span></div><p class="mut" style="margin:4px 0">${fmt(u.tgl)}</p><button class="btn s o" onclick="S.sel=${u.id};R()">Baca selengkapnya</button></div>`).join('')}`;
+function detUmum(){const u=D.umum.find(x=>x.id===S.sel);return `<button class="btn s o" onclick="S.sel=null;R()">← Kembali</button><div class="card" style="margin-top:12px"><span class="b b">${esc(u.kategori)}</span><h2>${esc(u.judul)}</h2><p class="mut">${fmt(u.tgl)}</p><p>${esc(u.isi)}</p>${u.lampiran?`<p><button class="btn s" onclick="toast('Mengunduh ${esc(u.lampiran)} (simulasi)')">⬇ ${esc(u.lampiran)}</button></p>`:''}</div>`}
+V.verif=()=>{if(S.sel)return detVerif();return `<h2>Verifikasi Pengajuan Yudisium</h2><div class="card tw"><table><tr><th>NIM</th><th>Nama</th><th>Tanggal</th><th>Status</th><th></th></tr>${D.peng.map(p=>{const m=mh(p.nim);return `<tr><td>${p.nim}</td><td>${esc(m.nama)}</td><td>${fmt(p.tgl)}</td><td>${sb(p.status)}</td><td>${p.status==='Menunggu Verifikasi'?`<button class="btn s" onclick="S.sel=${p.id};R()">Verifikasi</button>`:`<button class="btn s o" onclick="S.sel=${p.id};R()">Lihat</button>`}</td></tr>`}).join('')||'<tr><td colspan=5 class="mut">Belum ada pengajuan.</td></tr>'}</table></div>`};
+function detVerif(){const p=D.peng.find(x=>x.id===S.sel),m=mh(p.nim),c=cek(m),bs=aSy().filter(s=>s.jenis==='berkas'),can=p.status==='Menunggu Verifikasi';
+ return `<button class="btn s o" onclick="S.sel=null;R()">← Kembali</button><h2 style="margin-top:12px">${esc(m.nama)} (${m.nim})</h2>
+ <div class="card"><div class="row sb"><h3>Data & Kelayakan</h3>${sb(p.status)}</div><p class="mut" style="margin-top:0">${esc(p.judul)} · ${esc(p.kontak)} · IPK ${m.ipk.toFixed(2)} · ${m.sks} SKS</p>${c.map(x=>`<div style="padding:3px 0">${x.ok?'<span class="b g">✔</span>':'<span class="b r">✖</span>'} ${esc(x.s.nama)}</div>`).join('')}</div>
+ <div class="card"><h3>Berkas Diunggah</h3>${bs.map(s=>{const b=p.berkas[s.id];return `<div class="chk" style="background:var(--bg);border-color:var(--line)"><div style="flex:1"><b>${esc(s.nama)}</b><p>${b?esc(b.nama):'Belum diunggah'}</p>
+ ${b&&can?`<div class="row" style="margin-top:6px"><label><input type="radio" name="v${s.id}" value="1" style="width:auto"> Valid</label><label><input type="radio" name="v${s.id}" value="0" style="width:auto"> Tidak valid</label></div><input id="c${s.id}" placeholder="Catatan (wajib jika tidak valid)" style="margin-top:6px">`:b?`<p>${b.valid?'✔ Valid':b.valid===false?'✖ Tidak valid: '+esc(b.cat):''}</p>`:''}</div></div>`}).join('')}
+ ${can?`<p id="ve" style="color:var(--r)"></p><button class="btn" onclick="simpanV(${p.id})">Simpan keputusan</button>`:p.hasil?`<p><b>Keputusan:</b> ${esc(p.hasil.keputusan)} · ${esc(p.hasil.cat)}</p>`:''}</div>`}
+function simpanV(id){const p=D.peng.find(x=>x.id===id),bs=aSy().filter(s=>s.jenis==='berkas'&&p.berkas[s.id]);let ok=true,bad=[];
+ for(const s of bs){const r=document.querySelector(`input[name=v${s.id}]:checked`);if(!r){ve.textContent='Tandai Valid atau Tidak valid untuk setiap berkas.';return}
+  const cat=document.getElementById('c'+s.id).value.trim();if(r.value==='0'&&!cat){ve.textContent='Catatan wajib diisi untuk berkas tidak valid.';return}
+  p.berkas[s.id].valid=r.value==='1';p.berkas[s.id].cat=cat;if(r.value==='0'){ok=false;bad.push(s.nama)}}
+ p.status=ok?'Disetujui':'Ditolak/Revisi';p.hasil={keputusan:p.status,cat:ok?'Semua berkas valid.':'Perbaiki: '+bad.join(', '),tgl:today()};
+ notify(p.nim,'Pengajuan yudisium Anda '+p.status+'.');toast('Verifikasi tersimpan: '+p.status);S.sel=null;R()}
+V.syarat=()=>`<h2>Kelola Syarat Yudisium</h2><div class="card"><h3>Periode Pendaftaran</h3><div class="grid"><div><label class="f" for="pb">Tanggal buka</label><input id="pb" type="date" value="${D.periode.buka}"></div><div><label class="f" for="pt">Tanggal tutup</label><input id="pt" type="date" value="${D.periode.tutup}"></div></div><p><button class="btn s" onclick="D.periode.buka=pb.value;D.periode.tutup=pt.value;toast('Periode disimpan');R()">Simpan periode</button></p></div>
+ <div class="card"><div class="row sb"><h3>Daftar Syarat</h3><button class="btn s" onclick="formSy()">+ Tambah syarat</button></div><div class="tw"><table><tr><th>Nama</th><th>Jenis</th><th>Ketentuan</th><th>Status</th><th></th></tr>${D.syarat.map(s=>`<tr><td>${esc(s.nama)}</td><td>${s.jenis}</td><td>${s.jenis==='berkas'?s.format.toUpperCase()+', maks '+s.ukuran+' MB':s.batas?'Min. '+esc(s.batas):'-'}</td><td>${s.aktif?'<span class="b g">Aktif</span>':'<span class="b a">Nonaktif</span>'}</td>
+ <td class="pg"><button class="btn s o" onclick="formSy(${s.id})">Ubah</button><button class="btn s o" onclick="S.x=${s.id};konf()">${s.aktif?'Nonaktifkan':'Aktifkan'}</button><button class="btn s d" onclick="hapusSy(${s.id})">Hapus</button></td></tr>`).join('')}</table></div></div>`;
+function konf(){const s=D.syarat.find(x=>x.id===S.x);modal(`<h3>Konfirmasi</h3><p>${s.aktif?'Nonaktifkan':'Aktifkan'} syarat <b>${esc(s.nama)}</b>? Perubahan langsung berlaku pada status kelayakan dan daftar berkas mahasiswa.</p><p class="row"><button class="btn" onclick="D.syarat.find(x=>x.id===S.x).aktif=!D.syarat.find(x=>x.id===S.x).aktif;modal('');toast('Perubahan tersimpan');R()">Ya, lanjutkan</button><button class="btn o" onclick="modal('')">Batal</button></p>`)}
+function hapusSy(id){const s=D.syarat.find(x=>x.id===id);modal(`<h3>Hapus syarat?</h3><p>Syarat <b>${esc(s.nama)}</b> akan dihapus permanen.</p><p class="row"><button class="btn d" onclick="D.syarat=D.syarat.filter(x=>x.id!==${id});modal('');toast('Syarat dihapus');R()">Hapus</button><button class="btn o" onclick="modal('')">Batal</button></p>`)}
+function formSy(id){const s=id?D.syarat.find(x=>x.id===id):{jenis:'administratif',nama:'',batas:'',format:'pdf',ukuran:2};
+ modal(`<h3>${id?'Ubah':'Tambah'} Syarat</h3><label class="f" for="sn">Nama syarat</label><input id="sn" value="${esc(s.nama)}"><label class="f" for="sj">Jenis</label><select id="sj" onchange="sbx.style.display=this.value==='berkas'?'':'none'">${['akademik','administratif','berkas'].map(j=>`<option ${s.jenis===j?'selected':''}>${j}</option>`).join('')}</select>
+ <div id="sbx" style="display:${s.jenis==='berkas'?'':'none'}"><label class="f" for="sf">Format berkas (pisahkan koma)</label><input id="sf" value="${esc(s.format||'pdf')}"><label class="f" for="su">Ukuran maksimal (MB)</label><input id="su" type="number" value="${s.ukuran||2}"></div>
+ <label class="f" for="sbt">Batas nilai (jika ada)</label><input id="sbt" value="${esc(s.batas||'')}"><p id="se" style="color:var(--r)"></p><p class="row"><button class="btn" onclick="simpanSy(${id||0})">Simpan</button><button class="btn o" onclick="modal('')">Batal</button></p>`)}
+function simpanSy(id){const n=sn.value.trim();if(!n){se.textContent='Nama syarat wajib diisi.';return}const j=sj.value;
+ if(j==='berkas'&&(!sf.value.trim()||!(+su.value>0))){se.textContent='Isi format berkas dan ukuran maksimal.';return}
+ const o=id?D.syarat.find(x=>x.id===id):{id:Date.now(),aktif:true};Object.assign(o,{nama:n,jenis:j,batas:sbt.value.trim()});if(j==='berkas'){o.format=sf.value.toLowerCase().replace(/\s/g,'');o.ukuran=+su.value}if(!id)D.syarat.push(o);modal('');toast('Syarat tersimpan');R()}
+V.dmhs=()=>{const ad=aSy().filter(s=>s.jenis==='administratif');return `<h2>Data Mahasiswa</h2><p class="mut">Status syarat administratif diperbarui manual oleh admin (tanpa integrasi sistem akademik).</p>${D.mhs.map(m=>{const all=cek(m).every(x=>x.ok);return `<div class="card"><div class="row sb"><div><b>${esc(m.nama)}</b> <span class="mut">${m.nim} · IPK ${m.ipk.toFixed(2)} · ${m.sks} SKS</span></div>${all?'<span class="b g">✔ Layak</span>':'<span class="b r">✖ Belum Layak</span>'}</div>
+ ${ad.map(s=>{const a=m.adm[s.id]||(m.adm[s.id]={ok:false,ket:''});return `<div class="row" style="margin-top:8px"><label style="min-width:170px"><input type="checkbox" style="width:auto" ${a.ok?'checked':''} onchange="mh('${m.nim}').adm[${s.id}].ok=this.checked;R()"> ${esc(s.nama)}</label>${a.ok?'<span class="b g">Terpenuhi</span>':`<input aria-label="Keterangan ${esc(s.nama)}" style="flex:1;min-width:180px" placeholder="Keterangan belum terpenuhi" value="${esc(a.ket)}" onchange="mh('${m.nim}').adm[${s.id}].ket=this.value">`}</div>`}).join('')}</div>`}).join('')}`};
+V.kumum=()=>`<h2>Kelola Pengumuman</h2><p><button class="btn" onclick="formUm()">+ Buat pengumuman</button></p>${[...D.umum].sort((a,b)=>b.tgl.localeCompare(a.tgl)).map(u=>`<div class="card"><div class="row sb"><b>${esc(u.judul)}</b><span class="b b">${esc(u.kategori)}</span></div><p class="mut" style="margin:4px 0">${fmt(u.tgl)}${u.lampiran?' · <span class="clip">📎</span> '+esc(u.lampiran):''}</p><p>${esc(u.isi)}</p><p class="pg"><button class="btn s o" onclick="formUm(${u.id})">Ubah</button><button class="btn s d" onclick="D.umum=D.umum.filter(x=>x.id!==${u.id});toast('Pengumuman dihapus');R()">Hapus</button></p></div>`).join('')}`;
+function formUm(id){const u=id?D.umum.find(x=>x.id===id):{judul:'',isi:'',kategori:'Informasi',lampiran:'',tgl:today()};
+ modal(`<h3>${id?'Ubah':'Buat'} Pengumuman</h3><label class="f" for="uj">Judul</label><input id="uj" value="${esc(u.judul)}"><label class="f" for="uk">Kategori</label><select id="uk">${['Jadwal','Informasi','Hasil'].map(k=>`<option ${u.kategori===k?'selected':''}>${k}</option>`).join('')}</select>
+ <label class="f" for="ui">Isi</label><textarea id="ui" rows="4">${esc(u.isi)}</textarea><label class="f" for="ul">Lampiran (nama berkas, opsional)</label><input id="ul" value="${esc(u.lampiran)}"><label class="f" for="ut">Tanggal tayang</label><input id="ut" type="date" value="${u.tgl}"><p id="ue" style="color:var(--r)"></p>
+ <p class="row"><button class="btn" onclick="simpanUm(${id||0})">Publikasikan</button><button class="btn o" onclick="modal('')">Batal</button></p>`)}
+function simpanUm(id){if(!uj.value.trim()||!ui.value.trim()||!ut.value){ue.textContent='Judul, isi, dan tanggal tayang wajib diisi.';return}
+ const o=id?D.umum.find(x=>x.id===id):{id:Date.now()};Object.assign(o,{judul:uj.value.trim(),kategori:uk.value,isi:ui.value.trim(),lampiran:ul.value.trim(),tgl:ut.value});if(!id)D.umum.push(o);modal('');toast('Pengumuman dipublikasikan');R()}
+R();
+</script></body></html>
